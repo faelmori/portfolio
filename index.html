@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Rafael Mori · Engenharia de software e ferramentas</title>
+    <meta
+      name="description"
+      content="Portfólio, projetos do ecossistema Kubex e um hub de ferramentas gratuitas que rodam no seu navegador."
+    />
+    <meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rafael Mori · Engenharia de software e ferramentas" />
+    <meta
+      property="og:description"
+      content="Projetos do ecossistema Kubex e ferramentas gratuitas para o dia a dia de quem constrói e opera."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Aplica o tema ANTES da primeira pintura — evita o flash de tela clara
+      // em quem usa dark. Espelha a lógica de hooks/useTheme.
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio:theme')
+          var dark =
+            saved === 'dark' ||
+            (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

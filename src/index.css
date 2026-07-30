@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/* Dark mode por classe no <html> (ver hooks/useTheme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Tokens semânticos. A paleta muda em :root / .dark; o @theme inline apenas
+  registra os nomes para o Tailwind gerar as utilities (bg-surface, text-ink…).
+  Neutros levemente QUENTES para não parecer cinza de template.
+*/
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --raised: #f5f4f1;
+  --ink: #1c1917;
+  --ink-muted: #57534e;
+  --ink-subtle: #8b8681;
+  --line: #e8e5e0;
+  --line-strong: #d6d1c9;
+  --accent: #d1490b;
+  --accent-soft: #fdf0e7;
+  --accent-ink: #ffffff;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0c0b;
+  --surface: #171614;
+  --raised: #201e1b;
+  --ink: #f5f3f0;
+  --ink-muted: #a8a29a;
+  --ink-subtle: #77716a;
+  --line: #292620;
+  --line-strong: #3b372f;
+  --accent: #fb923c;
+  --accent-soft: #2a1a0f;
+  --accent-ink: #1c1008;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Foco visível e consistente — acessibilidade de teclado. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Números tabulares onde dígitos se alinham (resultados de calculadoras). */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
