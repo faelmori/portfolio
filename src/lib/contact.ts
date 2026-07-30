@@ -55,7 +55,10 @@ export function validar(m: MensagemContato): ErrosContato {
  * preenchido — caminho que não depende de servidor nenhum e funciona mesmo com o
  * backend fora do ar.
  */
-export async function enviar(m: MensagemContato): Promise<ResultadoEnvio> {
+export async function enviar(
+  m: MensagemContato,
+  armadilha = '',
+): Promise<ResultadoEnvio> {
   if (!ENDPOINT) {
     window.location.href = linkMailto(m)
     return { ok: true, via: 'mailto' }
@@ -70,6 +73,8 @@ export async function enviar(m: MensagemContato): Promise<ResultadoEnvio> {
         email: m.email,
         subject: m.assunto,
         message: m.mensagem,
+        // Campo da armadilha anti-robô do servidor: vazio quando é gente.
+        website: armadilha,
       }),
     })
     if (!res.ok) {

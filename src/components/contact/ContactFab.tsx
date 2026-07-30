@@ -80,8 +80,6 @@ export function ContactFab() {
 
   async function submeter(e: React.FormEvent) {
     e.preventDefault()
-    if (armadilha) return // bot preencheu o campo escondido
-
     const achados = validar(dados)
     if (Object.keys(achados).length > 0) {
       setErros(achados)
@@ -90,7 +88,7 @@ export function ContactFab() {
 
     setEnviando(true)
     setStatus(null)
-    const r = await enviar(dados)
+    const r = await enviar(dados, armadilha)
     setEnviando(false)
 
     if (r.ok) {
@@ -207,6 +205,7 @@ export function ContactFab() {
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden
+                name="website"
                 className="absolute left-[-9999px] h-0 w-0 opacity-0"
               />
 
