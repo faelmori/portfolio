@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
+import { ContactFab } from '@/components/contact/ContactFab'
 
 // Páginas em chunks separados — a home não carrega o código das outras.
 const Home = lazy(() => import('@/pages/Home'))
@@ -46,6 +47,7 @@ export default function App() {
           </ErrorBoundary>
         </main>
         <Footer />
+        <ContactFab />
       </div>
     </BrowserRouter>
   )
