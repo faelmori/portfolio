@@ -4,9 +4,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Tokens semânticos. A paleta muda em :root / .dark; o @theme inline apenas
-  registra os nomes para o Tailwind gerar as utilities (bg-surface, text-ink…).
-  Neutros levemente QUENTES para não parecer cinza de template.
+  IDENTIDADE: "Blueprint" — a paleta do desenho técnico.
+  Escuro por padrão (azul-petróleo profundo, traço ciano); o claro inverte para
+  papel de projeto. O acento é frio de propósito: ele indica caminho, nunca
+  compete com os DADOS que as ferramentas produzem. Cor saturada fica reservada
+  para estado (ok / atenção / erro).
+
+  Os tokens abaixo são semânticos: componentes usam bg-surface, text-ink,
+  border-line — nunca um hex. Trocar a identidade é mexer só neste arquivo.
 */
 @theme inline {
   --color-bg: var(--bg);
@@ -20,40 +25,51 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
 
   --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
+/* Claro — papel de projeto: o blueprint invertido. */
 :root {
-  --bg: #faf9f7;
+  --bg: #f1f5f9;
   --surface: #ffffff;
-  --raised: #f5f4f1;
-  --ink: #1c1917;
-  --ink-muted: #57534e;
-  --ink-subtle: #8b8681;
-  --line: #e8e5e0;
-  --line-strong: #d6d1c9;
-  --accent: #d1490b;
-  --accent-soft: #fdf0e7;
+  --raised: #e8eef4;
+  --ink: #0e1b26;
+  --ink-muted: #4a6072;
+  --ink-subtle: #7b8e9e;
+  --line: #d7e1ea;
+  --line-strong: #bccddb;
+  --accent: #0b6e96;
+  --accent-soft: #e3f1f8;
   --accent-ink: #ffffff;
+  --ok: #2f7d5c;
+  --warn: #a9761c;
+  --err: #b83e39;
 
   color-scheme: light;
 }
 
+/* Escuro — o blueprint propriamente dito. É o modo em que o site foi desenhado. */
 .dark {
-  --bg: #0d0c0b;
-  --surface: #171614;
-  --raised: #201e1b;
-  --ink: #f5f3f0;
-  --ink-muted: #a8a29a;
-  --ink-subtle: #77716a;
-  --line: #292620;
-  --line-strong: #3b372f;
-  --accent: #fb923c;
-  --accent-soft: #2a1a0f;
-  --accent-ink: #1c1008;
+  --bg: #0a121a;
+  --surface: #101c27;
+  --raised: #16252f;
+  --ink: #e3edf5;
+  --ink-muted: #8ca3b5;
+  --ink-subtle: #5f7488;
+  --line: #1d2e3a;
+  --line-strong: #2a3f4e;
+  --accent: #35a7d4;
+  --accent-soft: #0f2a3a;
+  --accent-ink: #04121b;
+  --ok: #3fa88a;
+  --warn: #d9a441;
+  --err: #d2504b;
 
   color-scheme: dark;
 }
@@ -101,7 +117,19 @@
   }
 }
 
-/* Números tabulares onde dígitos se alinham (resultados de calculadoras). */
+/* Dígitos que se alinham em coluna (resultados, tabelas, contadores). */
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/*
+  Malha de blueprint: usada com muita sutileza atrás do campo principal.
+  É a única textura do site — assinatura da identidade, não decoração repetida.
+*/
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
 }

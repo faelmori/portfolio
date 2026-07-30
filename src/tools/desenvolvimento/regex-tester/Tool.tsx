@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Card, ErrorNote, Field, Input, Textarea } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import type { ToolProps } from '@/tools/types'
 
 const FLAGS = [
   { f: 'g', label: 'global' },
@@ -10,8 +11,8 @@ const FLAGS = [
   { f: 'u', label: 'unicode' },
 ] as const
 
-export default function RegexTester() {
-  const [padrao, setPadrao] = useState('(\\w+)@(\\w+)\\.com')
+export default function RegexTester({ initialValue = '' }: ToolProps) {
+  const [padrao, setPadrao] = useState(initialValue || '(\\w+)@(\\w+)\\.com')
   const [flags, setFlags] = useState('g')
   const [texto, setTexto] = useState('contato@kubex.com e suporte@exemplo.com')
 

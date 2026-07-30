@@ -1,6 +1,7 @@
 import { ArrowDownUp } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Button, Card, CopyButton, ErrorNote, Field, Textarea } from '@/components/ui'
+import type { ToolProps } from '@/tools/types'
 
 /**
  * btoa/atob só lidam com latin-1. Passando pelo TextEncoder/Decoder, acentos e
@@ -19,9 +20,9 @@ function decodificar(b64: string): string {
   return new TextDecoder().decode(bytes)
 }
 
-export default function Base64() {
+export default function Base64({ initialValue = '' }: ToolProps) {
   const [modo, setModo] = useState<'codificar' | 'decodificar'>('codificar')
-  const [entrada, setEntrada] = useState('')
+  const [entrada, setEntrada] = useState(initialValue)
 
   // Derivado do estado, não estado próprio: nada de setState durante o render.
   const { saida, erro } = useMemo(() => {

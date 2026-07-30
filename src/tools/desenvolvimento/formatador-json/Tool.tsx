@@ -1,6 +1,7 @@
 import { Minimize2, Wand2 } from 'lucide-react'
 import { useState } from 'react'
 import { Button, Card, CopyButton, ErrorNote, Textarea } from '@/components/ui'
+import type { ToolProps } from '@/tools/types'
 
 /** Converte a posição do erro do JSON.parse em linha/coluna legíveis. */
 function localizar(texto: string, erro: unknown): string {
@@ -14,8 +15,8 @@ function localizar(texto: string, erro: unknown): string {
   return `${msg.replace(/ in JSON at position \d+.*/, '')} — linha ${linha}, coluna ${coluna}`
 }
 
-export default function FormatadorJson() {
-  const [texto, setTexto] = useState('')
+export default function FormatadorJson({ initialValue = '' }: ToolProps) {
+  const [texto, setTexto] = useState(initialValue)
   const [erro, setErro] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
 

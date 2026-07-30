@@ -2,6 +2,7 @@ import { CheckCircle2, Dices, XCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Button, Card, CopyButton, Input } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import type { ToolProps } from '@/tools/types'
 
 const so = (s: string) => s.replace(/\D/g, '')
 
@@ -62,8 +63,8 @@ function gerarCnpj(): string {
   return formatar([...base, d1, d2].join(''))
 }
 
-export default function CpfCnpj() {
-  const [valor, setValor] = useState('')
+export default function CpfCnpj({ initialValue = '' }: ToolProps) {
+  const [valor, setValor] = useState(formatar(initialValue))
 
   const status = useMemo(() => {
     const d = so(valor)

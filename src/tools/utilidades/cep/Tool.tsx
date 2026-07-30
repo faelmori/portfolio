@@ -1,6 +1,7 @@
 import { Loader2, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Button, Card, CopyButton, ErrorNote, Input } from '@/components/ui'
+import type { ToolProps } from '@/tools/types'
 
 interface Endereco {
   cep: string
@@ -15,8 +16,8 @@ interface Endereco {
 
 const so = (s: string) => s.replace(/\D/g, '')
 
-export default function BuscadorCep() {
-  const [cep, setCep] = useState('')
+export default function BuscadorCep({ initialValue = '' }: ToolProps) {
+  const [cep, setCep] = useState(initialValue)
   const [dados, setDados] = useState<Endereco | null>(null)
   const [erro, setErro] = useState<string | null>(null)
   const [carregando, setCarregando] = useState(false)

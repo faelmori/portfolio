@@ -30,7 +30,19 @@ export interface ToolMeta {
   online?: boolean
 }
 
+/**
+ * Props que toda ferramenta PODE receber.
+ *
+ * `initialValue` é o que faz a omnibox funcionar: o valor detectado chega já
+ * preenchido e a ferramenta abre com o resultado pronto, sem a pessoa colar de
+ * novo. Ferramentas que não têm entrada (ex.: gerador de UUID) simplesmente
+ * ignoram a prop.
+ */
+export interface ToolProps {
+  initialValue?: string
+}
+
 /** Ferramenta registrada: metadados + carregador do componente. */
 export interface RegisteredTool extends ToolMeta {
-  load: () => Promise<{ default: React.ComponentType }>
+  load: () => Promise<{ default: React.ComponentType<ToolProps> }>
 }

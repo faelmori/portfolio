@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Card, CopyButton, Field } from '@/components/ui'
+import type { ToolProps } from '@/tools/types'
 
 /* ── Conversões ──────────────────────────────────────────────────────────── */
 
@@ -74,8 +75,8 @@ function contraste(rgb: [number, number, number], alvo: [number, number, number]
 
 const NIVEIS = [95, 90, 80, 70, 60, 50, 40, 30, 20, 10]
 
-export default function ColorPicker() {
-  const [hex, setHex] = useState('#d1490b')
+export default function ColorPicker({ initialValue = '' }: ToolProps) {
+  const [hex, setHex] = useState(initialValue || '#35a7d4')
 
   const rgb = hexParaRgb(hex)
   const hsl = rgb ? rgbParaHsl(...rgb) : null

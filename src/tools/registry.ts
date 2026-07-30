@@ -1,4 +1,4 @@
-import type { CategoryId, RegisteredTool, ToolMeta } from './types'
+import type { CategoryId, RegisteredTool, ToolMeta, ToolProps } from './types'
 import { CATEGORIES } from './categories'
 
 /**
@@ -15,7 +15,7 @@ import { CATEGORIES } from './categories'
 const metaModules = import.meta.glob<{ meta: ToolMeta }>('./*/*/meta.ts', {
   eager: true,
 })
-const componentModules = import.meta.glob<{ default: React.ComponentType }>(
+const componentModules = import.meta.glob<{ default: React.ComponentType<ToolProps> }>(
   './*/*/Tool.tsx',
 )
 
