@@ -63,16 +63,38 @@ src/
 └── tools/         registry.ts + uma pasta por ferramenta
 ```
 
-## Ferramentas atuais
+## Ferramentas atuais (25)
 
 | Categoria | Ferramentas |
 | --- | --- |
-| Utilidades | Conversor de Unidades · Buscador de CEP · Cronômetro e Pomodoro |
+| Utilidades | Conversor de Unidades · Buscador de CEP · Cronômetro e Pomodoro · Gerador de QR Code |
 | IA | Contador de Tokens · Custo de IA |
-| Negócios | CPF/CNPJ · Markup e Margem |
-| Desenvolvimento | Gerador de Senha · Formatador JSON · Regex Tester · Base64 · UUID |
+| Negócios | QR Code PIX · Juros Compostos · Financiamento SAC × Price · CPF/CNPJ · Markup e Margem |
+| Desenvolvimento | Formatador JSON · Formatador SQL · Regex Tester · Base64 · UUID · JWT · Timestamp · Hash SHA · CSV para JSON · Expressão Cron · Comparar Textos |
 | Marketing | LTV e CAC |
 | Design | Cores e Paletas |
+
+## Três modos de navegação
+
+Um alternador discreto troca a leitura do mesmo registry (preferência salva):
+
+- **Omnibox** (padrão) — cole qualquer coisa; a detecção (`lib/detect.ts`) descobre
+  o formato e roda a ferramenta certa ali mesmo, sem navegar.
+- **Índice** — linhas densas, busca por relevância, teclado primeiro.
+- **Bancada** — várias ferramentas abertas lado a lado, fixadas entre visitas.
+
+O que faz isso funcionar sem duplicar código é `ToolProps.initialValue`: uma
+implementação de cada ferramenta, três apresentações.
+
+## Testes
+
+```bash
+npx vitest run
+```
+
+Cobrem o que falha em silêncio: a detecção da omnibox (incluindo falsos
+positivos), o payload do PIX (TLV + CRC-16, com o vetor de referência) e o
+parser de cron.
 
 ## Decisões
 
