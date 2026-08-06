@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Variáveis de ambiente. O repositório é público: nenhum .env entra, e o
+# .env.example fica de fora do ignore de propósito, para documentar as chaves
+# sem carregar valor nenhum.
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
